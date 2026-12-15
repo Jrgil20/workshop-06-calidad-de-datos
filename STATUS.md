@@ -26,3 +26,7 @@ Calidad de datos, hard negatives y mode collapse en datasets sintéticos: D1 (4,
 1. Completar scripts 02–06 y dry-run CPU con teacher mock + modelo diminuto (masking `-100`, parser JSON, métricas, failures_10).
 2. Pre-cachear e5-small o dejar fallback TF-IDF verificado.
 3. Fijar `requirements.lock`; sintetizar datasets en Spark Session 1 (teacher 9B) y auditar antes de entrenar.
+
+## Actualización (cierre Cold Staging)
+
+Cold Staging completado: scripts, datasets auditados, `requirements.lock` y `results/dry_run_report.json` presentes. Dry-run CPU/mock ejecutado; NO hubo ejecución real en Spark. Próximo paso: Hot Burst en `dgx-spark` cuando se retome.

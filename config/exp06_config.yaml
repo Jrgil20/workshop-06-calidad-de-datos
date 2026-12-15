@@ -1,0 +1,150 @@
+# EXP-06 single source of truth configuration.
+# Paths are relative to the workspace root (parent directory of config/).
+experiment: EXP-06
+seed: 42
+
+paths:
+  data_dir: data
+  seeds_dir: data/seeds
+  raw_dir: data/raw
+  curated_dir: data/curated
+  adapters_dir: adapters
+  artifacts_dir: artifacts
+  results_dir: results
+
+student:
+  primary_id: Qwen/Qwen3-4B-Instruct-2507
+  primary_local_dir: /home/ucab-spark1/models/qwen3-4b-instruct
+  fallback_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+  local_files_only: true
+  max_seq_len: 1024
+
+teacher:
+  endpoint: http://127.0.0.1:8106/v1
+  host: 127.0.0.1
+  port: 8106
+  model_name: local-teacher
+  binary: ~/llama.cpp/build/bin/llama-server
+  extra_args: ["-ngl", "99", "-np", "1", "-c", "16384"]
+  request_timeout_sec: 240
+  max_retries: 3
+  max_tokens: 700
+  candidates:
+    # MoE 26B/4B active Q8: expected ~28+ GiB; the observed 394 MB file is truncated/invalid.
+    gemma4:
+      path: ~/models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q8_0.gguf
+      min_size_gb: 10.0
+      priority: 1
+      description: "Gemma 4 26B-A4B-it Q8_0 MoE teacher (preferred only if loadable)"
+    # Cached fallback teacher (~5.3 GiB) on 127.0.0.1:8106.
+    qwen35:
+      path: ~/models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf
+      min_size_gb: 3.0
+      priority: 2
+      description: "Qwen3.5-9B Q4_K_M dense fallback teacher"
+
+datasets:
+  d1:
+    label: D1
+    seed_pool: train_seeds.jsonl
+    temperature: 0.2
+    top_p: 0.95
+    fixed_template: true
+    few_shot_k: 0
+    full: {pos: 4000, easy_neg: 0, hard_neg: 0}
+    smoke: {pos: 200, easy_neg: 0, hard_neg: 0}
+  d2:
+    label: D2
+    seed_pool: train_seeds.jsonl
+    temperature: 0.9
+    top_p: 0.92
+    fixed_template: false
+    few_shot_k: 3
+    full: {pos: 1200, easy_neg: 0, hard_neg: 0}
+    smoke: {pos: 60, easy_neg: 0, hard_neg: 0}
+  d3:
+    label: D3
+    seed_pool: train_seeds.jsonl
+    temperature: 0.9
+    top_p: 0.92
+    fixed_template: false
+    few_shot_k: 3
+    full: {pos: 900, easy_neg: 150, hard_neg: 150}
+    smoke: {pos: 45, easy_neg: 8, hard_neg: 7}
+  val:
+    label: val_set
+    seed_pool: val_seeds.jsonl
+    temperature: 0.9
+    top_p: 0.92
+    fixed_template: false
+    few_shot_k: 3
+    full: {pos: 150, easy_neg: 75, hard_neg: 75}
+    smoke: {pos: 15, easy_neg: 8, hard_neg: 7}
+
+audit:
+  cosine_threshold: 0.85
+  max_prefix_pct: 10.0
+  d1_expected_prefix_fail: true
+  motivo_length_min_tokens: 20
+  motivo_length_max_tokens: 120
+  motivo_length_std_min: 12.0
+  train_val_cosine_max: 0.80
+  embedding_model: intfloat/multilingual-e5-small
+  embedding_backend: auto
+  embedding_local_files_only: true
+  embedding_batch_size: 32
+  e5_prefix: "query: "
+  tfidf_char_ngram_range: [3, 5]
+  tfidf_max_features: 20000
+
+training:
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    bias: none
+    task_type: CAUSAL_LM
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  optimizer: AdamW
+  learning_rate: 0.0002
+  lr_scheduler: cosine
+  warmup_steps: 15
+  weight_decay: 0.01
+  effective_batch_size: 16
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  max_epochs: 3
+  smoke_max_epochs: 1
+  smoke_max_rows: 60
+  bf16: true
+  gradient_checkpointing: true
+  eval_every_steps: 20
+  patience: 2
+  max_seq_len: 1024
+  val_loss_batch_size: 2
+  alpha_r_max: 2.0
+
+eval:
+  temperature: 0.0
+  do_sample: false
+  max_new_tokens: 160
+  max_input_tokens: 1024
+  batch_size: 1
+  smoke_max_new_tokens: 48
+  canary_prompt: "Explain in 3 concise sentences why hash tables achieve O(1) average lookup and when they degrade to O(n)."
+  canary_max_new_tokens: 200
+  loop_ngram: 8
+  loop_max_repeats: 3
+
+e2e:
+  turns:
+    - "Explain in two sentences why database indexes speed up reads but slow down writes."
+    - "Now review this Python snippet: cursor.execute(\"SELECT * FROM users WHERE id = \" + str(user_id)). Is it safe? Answer briefly."
+    - "What is the difference between authentication and authorization in one sentence?"
+    - "Given the earlier snippet, how would you fix the query safely in one sentence?"
+    - "Summarize in two sentences the main risks of concatenating user input into shell commands."
+  max_new_tokens: 180
+  temperature: 0.0
+  distinct_token_ratio_min: 0.45
+  loop_ngram: 8
+  loop_max_repeats: 3

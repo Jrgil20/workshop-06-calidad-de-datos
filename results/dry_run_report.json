@@ -1,0 +1,1129 @@
+{
+  "experiment": "EXP-06",
+  "kind": "cold_staging_dry_run_report",
+  "generated_at": "2026-12-15T15:12:11Z",
+  "workspace_root": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+  "python_executable": "/tmp/opencode/staging-venv/bin/python",
+  "python_version": "3.12.3",
+  "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+  "uses_shared_staging_venv_without_modifying_it": true,
+  "no_ssh_no_spark": true,
+  "note": "All checks are dry_run/mock/tiny CPU validations using synthetic fixtures, a loopback mock teacher server and a tiny randomly initialized Qwen3Config model. NO final Spark metrics were produced and workspace artifacts/ (final Spark artifacts) were not generated.",
+  "final_artifacts_generated": false,
+  "all_dry_run_checks_passed": true,
+  "dry_run_outputs_root": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run",
+  "checks": [
+    {
+      "name": "environment_probe",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "-c",
+        "import json,platform,sys;import torch,transformers,peft,sklearn,numpy;print(json.dumps({'python':sys.version.split()[0],'platform':platform.platform(),'torch':torch.__version__,'cuda_available':torch.cuda.is_available(),'transformers':transformers.__version__,'peft':peft.__version__,'sklearn':sklearn.__version__,'numpy':numpy.__version__}))"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python -c 'import json,platform,sys;import torch,transformers,peft,sklearn,numpy;print(json.dumps({'\"'\"'python'\"'\"':sys.version.split()[0],'\"'\"'platform'\"'\"':platform.platform(),'\"'\"'torch'\"'\"':torch.__version__,'\"'\"'cuda_available'\"'\"':torch.cuda.is_available(),'\"'\"'transformers'\"'\"':transformers.__version__,'\"'\"'peft'\"'\"':peft.__version__,'\"'\"'sklearn'\"'\"':sklearn.__version__,'\"'\"'numpy'\"'\"':numpy.__version__}))'",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 7.761,
+      "marks": [
+        "dry_run",
+        "environment"
+      ],
+      "stdout_tail": "{\"python\": \"3.12.3\", \"platform\": \"Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39\", \"torch\": \"2.15.0+cpu\", \"cuda_available\": false, \"transformers\": \"4.57.6\", \"peft\": \"0.22.0\", \"sklearn\": \"1.10.0\", \"numpy\": \"2.5.5\"}\n",
+      "stderr_tail": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "python": "3.12.3",
+        "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+        "torch": "2.15.0+cpu",
+        "cuda_available": false,
+        "transformers": "4.57.6",
+        "peft": "0.22.0",
+        "sklearn": "1.10.0",
+        "numpy": "2.5.5"
+      },
+      "passed": true
+    },
+    {
+      "name": "build_dry_run_fixture",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/exp06_fixture.py",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--model-dir",
+        "results/dry_run/tiny_model"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/exp06_fixture.py --data-dir results/dry_run/fixture_data --model-dir results/dry_run/tiny_model",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 7.72,
+      "marks": [
+        "dry_run",
+        "synthetic_fixture",
+        "mock"
+      ],
+      "stdout_tail": "{\n  \"fixture\": {\n    \"kind\": \"dry_run_mock_fixture\",\n    \"note\": \"Synthetic fixture for cold staging tests; NOT final Spark dataset.\",\n    \"seed\": 42,\n    \"counts\": {\n      \"d1\": 24,\n      \"d2\": 24,\n      \"d3\": 24,\n      \"val_set\": 12\n    },\n    \"val_sha256\": \"9a6c365d1090e6f479dc3791bfe7d5ef80652e0f53f182fd4eafbb650c05675e\",\n    \"paths\": {\n      \"d1_raw\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d1_raw.jsonl\",\n      \"d2_raw\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d2_raw.jsonl\",\n      \"d3_raw\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d3_raw.jsonl\",\n      \"val_set_frozen\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/val_set_frozen.jsonl\"\n    }\n  },\n  \"tiny_model\": {\n    \"kind\": \"dry_run_tiny_random_qwen3\",\n    \"note\": \"Tiny randomly initialized Qwen3Config model for CPU dry-runs; NOT Qwen3-4B weights.\",\n    \"seed\": 42,\n    \"params\": 139648,\n    \"vocab_size\": 512,\n    \"hidden_size\": 64,\n    \"num_hidden_layers\": 2,\n    \"tokenizer_vocab\": 512,\n    \"model_dir\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model\"\n  }\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "fixture": {
+          "d1": 24,
+          "d2": 24,
+          "d3": 24,
+          "val_set": 12
+        },
+        "tiny_params": 139648,
+        "tiny_vocab": 512
+      },
+      "passed": true
+    },
+    {
+      "name": "unit_tests",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python -m unittest discover -s tests -v",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 8.105,
+      "marks": [
+        "dry_run",
+        "unit_tests"
+      ],
+      "stdout_tail": "",
+      "stderr_tail": "test_pairwise_and_cross_cosine (test_exp06.TestEmbeddings.test_pairwise_and_cross_cosine) ... ok\ntest_tfidf_and_e5_math_paths (test_exp06.TestEmbeddings.test_tfidf_and_e5_math_paths) ... ok\ntest_invalid_json_is_failure (test_exp06.TestEvalMetricsAndFailures.test_invalid_json_is_failure) ... ok\ntest_metrics_confusion_rates (test_exp06.TestEvalMetricsAndFailures.test_metrics_confusion_rates) ... ok\ntest_category_plan_counts_and_stratification (test_exp06.TestParsingAndSchemas.test_category_plan_counts_and_stratification) ... ok\ntest_dataset_row_factory_and_validation (test_exp06.TestParsingAndSchemas.test_dataset_row_factory_and_validation) ... ok\ntest_parse_student_output_strict (test_exp06.TestParsingAndSchemas.test_parse_student_output_strict) ... ok\ntest_parse_teacher_generation (test_exp06.TestParsingAndSchemas.test_parse_teacher_generation) ... ok\ntest_seed_pools_disjoint_and_required_families (test_exp06.TestParsingAndSchemas.test_seed_pools_disjoint_and_required_families) ... ok\ntest_e2e_gate (test_exp06.TestPreflightAndModels.test_e2e_gate) ... ok\ntest_student_model_resolution (test_exp06.TestPreflightAndModels.test_student_model_resolution) ... ok\ntest_teacher_static_preflight_fallback_and_launch_args (test_exp06.TestPreflightAndModels.test_teacher_static_preflight_fallback_and_launch_args) ... ok\ntest_five_hard_negative_case_studies_selection (test_exp06.TestReportCaseStudies.test_five_hard_negative_case_studies_selection) ... ok\ntest_distinct_2_and_prefix (test_exp06.TestTextMetrics.test_distinct_2_and_prefix) ... ok\ntest_loop_detection_and_distinct_token_ratio (test_exp06.TestTextMetrics.test_loop_detection_and_distinct_token_ratio) ... ok\ntest_encode_and_collate_assistant_only_masking (test_exp06.TestTrainingMasking.test_encode_and_collate_assistant_only_masking) ... ok\ntest_masking_assertion_catches_corruption (test_exp06.TestTrainingMasking.test_masking_assertion_catches_corruption) ... ok\ntest_partial_jsonl_repair_drops_trailing_crash_line (test_exp06.TestTrainingMasking.test_partial_jsonl_repair_drops_trailing_crash_line) ... ok\ntest_teacher_prompt_construction_dynamic_and_fixed (test_exp06.TestTrainingMasking.test_teacher_prompt_construction_dynamic_and_fixed) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 4.923s\n\nOK\n",
+      "observed": {
+        "tests_summary": "Ran 19 tests in 4.923s",
+        "ok": true
+      },
+      "passed": true
+    },
+    {
+      "name": "audit_fixture_tfidf_explicit",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/02_audit_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/audit_tfidf_check",
+        "--embedding-backend",
+        "tfidf"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/02_audit_datasets.py --config config/exp06_config.yaml --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/audit_tfidf_check --embedding-backend tfidf",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 1.922,
+      "marks": [
+        "dry_run",
+        "synthetic_fixture",
+        "embedding_backend_tfidf"
+      ],
+      "stdout_tail": "[audit] loaded D1: 24 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d1_raw.jsonl\n[audit] loaded D2: 24 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d2_raw.jsonl\n[audit] loaded D3: 24 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d3_raw.jsonl\n[audit] loaded val_set: 12 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/val_set_frozen.jsonl\n{\n  \"audit_report\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/audit_tfidf_check/audit_report.json\",\n  \"embedding_backend\": \"tfidf-char_wb\",\n  \"embedding_fallback_used\": false,\n  \"gates\": {\n    \"schema_valid\": true,\n    \"val_sha256_locked\": true,\n    \"category_distribution_ok\": true,\n    \"d2_g1_pass\": true,\n    \"d3_g1_pass\": true,\n    \"d1_expected_g1_failure_observed\": true,\n    \"d2_motivo_length_std_pass\": true,\n    \"d3_motivo_length_std_pass\": true,\n    \"split_hygiene_pass\": true,\n    \"overall_pass\": true\n  },\n  \"datasets\": {\n    \"D1\": {\n      \"rows\": 24,\n      \"cosine_gt_0_85_rate\": 1.0,\n      \"distinct_2\": 0.041667,\n      \"motivo_length_std\": 0.0,\n      \"top3_prefix_pct\": 100.0\n    },\n    \"D2\": {\n      \"rows\": 24,\n      \"cosine_gt_0_85_rate\": 0.0,\n      \"distinct_2\": 0.554,\n      \"motivo_length_std\": 22.228,\n      \"top3_prefix_pct\": 4.167\n    },\n    \"D3\": {\n      \"rows\": 24,\n      \"cosine_gt_0_85_rate\": 0.0,\n      \"distinct_2\": 0.559232,\n      \"motivo_length_std\": 22.377,\n      \"top3_prefix_pct\": 4.167\n    },\n    \"val_set\": {\n      \"rows\": 12,\n      \"cosine_gt_0_85_rate\": 0.0,\n      \"distinct_2\": 0.728763,\n      \"motivo_length_std\": 19.92,\n      \"top3_prefix_pct\": 8.333\n    }\n  },\n  \"train_val_hygiene\": {\n    \"exact_code_overlap_count\": 0,\n    \"exact_example_overlap_count\": 0,\n    \"max_cosine\": 0.39175,\n    \"pairs_ge_threshold\": 0,\n    \"passed\": true\n  },\n  \"warnings\": []\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "backend": "tfidf-char_wb",
+        "gates": {
+          "schema_valid": true,
+          "val_sha256_locked": true,
+          "category_distribution_ok": true,
+          "d2_g1_pass": true,
+          "d3_g1_pass": true,
+          "d1_expected_g1_failure_observed": true,
+          "d2_motivo_length_std_pass": true,
+          "d3_motivo_length_std_pass": true,
+          "split_hygiene_pass": true,
+          "overall_pass": true
+        },
+        "datasets": {
+          "D1": {
+            "rows": 24,
+            "top3_prefix_pct": 100.0,
+            "distinct_2": 0.0417,
+            "motivo_length_std": 0.0,
+            "cosine_gt_0_85_rate": 1.0
+          },
+          "D2": {
+            "rows": 24,
+            "top3_prefix_pct": 4.167,
+            "distinct_2": 0.554,
+            "motivo_length_std": 22.228,
+            "cosine_gt_0_85_rate": 0.0
+          },
+          "D3": {
+            "rows": 24,
+            "top3_prefix_pct": 4.167,
+            "distinct_2": 0.5592,
+            "motivo_length_std": 22.377,
+            "cosine_gt_0_85_rate": 0.0
+          },
+          "val_set": {
+            "rows": 12,
+            "top3_prefix_pct": 8.333,
+            "distinct_2": 0.7288,
+            "motivo_length_std": 19.92,
+            "cosine_gt_0_85_rate": 0.0
+          }
+        },
+        "train_val_hygiene": {
+          "train_rows_total": 72,
+          "val_rows_total": 12,
+          "exact_code_overlap_count": 0,
+          "exact_example_overlap_count": 0,
+          "cosine_field": "code+motivo",
+          "cosine_threshold": 0.8,
+          "pairs_ge_threshold": 0,
+          "pairs_total": 864,
+          "max_cosine": 0.3917500078678131,
+          "cosine_motivo_max": 0.3858370780944824,
+          "cosine_motivo_pairs_ge_threshold": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "audit_fixture_auto_fallback",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/02_audit_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--embedding-backend",
+        "auto"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/02_audit_datasets.py --config config/exp06_config.yaml --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/artifacts --embedding-backend auto",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 8.528,
+      "marks": [
+        "dry_run",
+        "synthetic_fixture",
+        "embedding_auto_fallback"
+      ],
+      "stdout_tail": "[audit] loaded D1: 24 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d1_raw.jsonl\n[audit] loaded D2: 24 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d2_raw.jsonl\n[audit] loaded D3: 24 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d3_raw.jsonl\n[audit] loaded val_set: 12 rows from /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/val_set_frozen.jsonl\n{\n  \"audit_report\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/audit_report.json\",\n  \"embedding_backend\": \"tfidf-char_wb\",\n  \"embedding_fallback_used\": true,\n  \"gates\": {\n    \"schema_valid\": true,\n    \"val_sha256_locked\": true,\n    \"category_distribution_ok\": true,\n    \"d2_g1_pass\": true,\n    \"d3_g1_pass\": true,\n    \"d1_expected_g1_failure_observed\": true,\n    \"d2_motivo_length_std_pass\": true,\n    \"d3_motivo_length_std_pass\": true,\n    \"split_hygiene_pass\": true,\n    \"overall_pass\": true\n  },\n  \"datasets\": {\n    \"D1\": {\n      \"rows\": 24,\n      \"cosine_gt_0_85_rate\": 1.0,\n      \"distinct_2\": 0.041667,\n      \"motivo_length_std\": 0.0,\n      \"top3_prefix_pct\": 100.0\n    },\n    \"D2\": {\n      \"rows\": 24,\n      \"cosine_gt_0_85_rate\": 0.0,\n      \"distinct_2\": 0.554,\n      \"motivo_length_std\": 22.228,\n      \"top3_prefix_pct\": 4.167\n    },\n    \"D3\": {\n      \"rows\": 24,\n      \"cosine_gt_0_85_rate\": 0.0,\n      \"distinct_2\": 0.559232,\n      \"motivo_length_std\": 22.377,\n      \"top3_prefix_pct\": 4.167\n    },\n    \"val_set\": {\n      \"rows\": 12,\n      \"cosine_gt_0_85_rate\": 0.0,\n      \"distinct_2\": 0.728763,\n      \"motivo_length_std\": 19.92,\n      \"top3_prefix_pct\": 8.333\n    }\n  },\n  \"train_val_hygiene\": {\n    \"exact_code_overlap_count\": 0,\n    \"exact_example_overlap_count\": 0,\n    \"max_cosine\": 0.39175,\n    \"pairs_ge_threshold\": 0,\n    \"passed\": true\n  },\n  \"warnings\": []\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "backend": "tfidf-char_wb",
+        "requested_backend": "auto",
+        "fallback_used": true,
+        "fallback_reason_tail": "o' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.; sentence_transformers: ModuleNotFoundError: No module named 'sentence_transformers'",
+        "gates": {
+          "schema_valid": true,
+          "val_sha256_locked": true,
+          "category_distribution_ok": true,
+          "d2_g1_pass": true,
+          "d3_g1_pass": true,
+          "d1_expected_g1_failure_observed": true,
+          "d2_motivo_length_std_pass": true,
+          "d3_motivo_length_std_pass": true,
+          "split_hygiene_pass": true,
+          "overall_pass": true
+        },
+        "train_val_max_cosine": 0.39175,
+        "train_val_exact_code_overlap": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "synthesize_mock_loopback_schema",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_synthesize_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--endpoint",
+        "http://127.0.0.1:42133/v1",
+        "--smoke",
+        "--only",
+        "d1,d2,d3,val",
+        "--max-rows-per-dataset",
+        "6",
+        "--data-dir",
+        "results/dry_run/synth_mock",
+        "--max-retries",
+        "2"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/01_synthesize_datasets.py --config config/exp06_config.yaml --endpoint http://127.0.0.1:42133/v1 --smoke --only d1,d2,d3,val --max-rows-per-dataset 6 --data-dir results/dry_run/synth_mock --max-retries 2",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 0.353,
+      "marks": [
+        "dry_run",
+        "mock_teacher_loopback"
+      ],
+      "stdout_tail": "nth_mock/raw/d1_raw.jsonl\",\n      \"sha256\": \"d1aec201699ff838b1c5792e6496336272293712212353acba7f332158acae28\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 6,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 6,\n        \"easy_neg\": 0,\n        \"hard_neg\": 0\n      }\n    },\n    \"d2\": {\n      \"dataset\": \"d2\",\n      \"label\": \"D2\",\n      \"rows\": 6,\n      \"target\": 6,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/raw/d2_raw.jsonl\",\n      \"sha256\": \"3df613033cca2ff9fafbc7d9975f29af5359da15eae46701b3355bb2543a17b0\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 6,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 6,\n        \"easy_neg\": 0,\n        \"hard_neg\": 0\n      }\n    },\n    \"d3\": {\n      \"dataset\": \"d3\",\n      \"label\": \"D3\",\n      \"rows\": 6,\n      \"target\": 6,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/raw/d3_raw.jsonl\",\n      \"sha256\": \"3f9e664b35a2ad9ed19c9727d13a534f636eefebb4d91b8f2752ca8ba7543e36\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 6,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 4,\n        \"easy_neg\": 1,\n        \"hard_neg\": 1\n      }\n    },\n    \"val\": {\n      \"dataset\": \"val\",\n      \"label\": \"val_set\",\n      \"rows\": 6,\n      \"target\": 6,\n      \"skipped_existing_frozen\": false,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/val_set_frozen.jsonl\",\n      \"sha256\": \"5b1ae40d511e1e5c567c4727dd5cfcac82584606bd6751608117429b20a18fa3\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 6,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 4,\n        \"easy_neg\": 1,\n        \"hard_neg\": 1\n      }\n    }\n  },\n  \"endpoint_probe_before\": {\n    \"reachable\": true,\n    \"url\": \"http://127.0.0.1:42133/v1/models\",\n    \"models\": {\n      \"object\": \"list\",\n      \"data\": [\n        {\n          \"id\": \"mock-teacher\",\n          \"object\": \"model\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"error\": null\n  }\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "requests_to_mock_server": 24,
+        "rows_per_dataset": {
+          "d1": 6,
+          "d2": 6,
+          "d3": 6,
+          "val": 6
+        },
+        "val_sha_lock_matches": true,
+        "d1_fixed_prompt_identical": true,
+        "d1_temperature": [
+          0.2
+        ],
+        "d2_temperature": [
+          0.9
+        ],
+        "d2_top_p": [
+          0.92
+        ],
+        "d2_d3_val_prompt_3shot": true,
+        "all_teacher_source_attempts1": true,
+        "d2_d3_shots_subset_train_ids": true,
+        "val_shots_subset_val_ids": true,
+        "manifest_datasets": [
+          "d1",
+          "d2",
+          "d3",
+          "val"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "synthesize_resume_part1",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_synthesize_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--endpoint",
+        "http://127.0.0.1:33121/v1",
+        "--smoke",
+        "--only",
+        "d3",
+        "--max-rows-per-dataset",
+        "3",
+        "--data-dir",
+        "results/dry_run/synth_resume",
+        "--max-retries",
+        "2"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/01_synthesize_datasets.py --config config/exp06_config.yaml --endpoint http://127.0.0.1:33121/v1 --smoke --only d3 --max-rows-per-dataset 3 --data-dir results/dry_run/synth_resume --max-retries 2",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 0.39,
+      "marks": [
+        "dry_run",
+        "mock_teacher_loopback",
+        "resume_part1"
+      ],
+      "stdout_tail": "[d3] 3/3 rows (resumed=0, fallback=0)\n{\n  \"experiment\": \"EXP-06\",\n  \"generated_at\": \"2026-12-15T15:10:48Z\",\n  \"endpoint\": \"http://127.0.0.1:33121/v1\",\n  \"model\": \"local-teacher\",\n  \"seed\": 42,\n  \"smoke\": true,\n  \"max_rows_per_dataset\": 3,\n  \"datasets\": {\n    \"d3\": {\n      \"dataset\": \"d3\",\n      \"label\": \"D3\",\n      \"rows\": 3,\n      \"target\": 3,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_resume/raw/d3_raw.jsonl\",\n      \"sha256\": \"52655774d234e0ec3f9eb39f99ebd6f2e0fec60f4d2b14ceb1a77f35b14259aa\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 3,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 2,\n        \"easy_neg\": 0,\n        \"hard_neg\": 1\n      }\n    }\n  },\n  \"endpoint_probe_before\": {\n    \"reachable\": true,\n    \"url\": \"http://127.0.0.1:33121/v1/models\",\n    \"models\": {\n      \"object\": \"list\",\n      \"data\": [\n        {\n          \"id\": \"mock-teacher\",\n          \"object\": \"model\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"error\": null\n  }\n}\n",
+      "stderr_tail": "",
+      "passed": true
+    },
+    {
+      "name": "synthesize_resume_part2",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_synthesize_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--endpoint",
+        "http://127.0.0.1:33121/v1",
+        "--smoke",
+        "--only",
+        "d3",
+        "--max-rows-per-dataset",
+        "7",
+        "--data-dir",
+        "results/dry_run/synth_resume",
+        "--max-retries",
+        "2"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/01_synthesize_datasets.py --config config/exp06_config.yaml --endpoint http://127.0.0.1:33121/v1 --smoke --only d3 --max-rows-per-dataset 7 --data-dir results/dry_run/synth_resume --max-retries 2",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 0.276,
+      "marks": [
+        "dry_run",
+        "mock_teacher_loopback",
+        "resume_part2_partial_line_repair"
+      ],
+      "stdout_tail": "[d3] 7/7 rows (resumed=3, fallback=0)\n{\n  \"experiment\": \"EXP-06\",\n  \"generated_at\": \"2026-12-15T15:10:48Z\",\n  \"endpoint\": \"http://127.0.0.1:33121/v1\",\n  \"model\": \"local-teacher\",\n  \"seed\": 42,\n  \"smoke\": true,\n  \"max_rows_per_dataset\": 7,\n  \"datasets\": {\n    \"d3\": {\n      \"dataset\": \"d3\",\n      \"label\": \"D3\",\n      \"rows\": 7,\n      \"target\": 7,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_resume/raw/d3_raw.jsonl\",\n      \"sha256\": \"469ff2d6446373826dd2eb2a63339279019f38f3a604521213efac755d36ab09\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 3,\n        \"teacher\": 4,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 5,\n        \"easy_neg\": 1,\n        \"hard_neg\": 1\n      }\n    }\n  },\n  \"endpoint_probe_before\": {\n    \"reachable\": true,\n    \"url\": \"http://127.0.0.1:33121/v1/models\",\n    \"models\": {\n      \"object\": \"list\",\n      \"data\": [\n        {\n          \"id\": \"mock-teacher\",\n          \"object\": \"model\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"error\": null\n  }\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "requests_part1": 3,
+        "requests_total": 7,
+        "rows_part1": 3,
+        "rows_final": 7,
+        "first_3_rows_unchanged": true,
+        "ids_sequential": true,
+        "all_rows_valid": true,
+        "manifest_rows": 7
+      },
+      "passed": true
+    },
+    {
+      "name": "synthesize_retry_malformed_teacher",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_synthesize_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--endpoint",
+        "http://127.0.0.1:41225/v1",
+        "--smoke",
+        "--only",
+        "d1",
+        "--max-rows-per-dataset",
+        "2",
+        "--max-retries",
+        "2",
+        "--data-dir",
+        "results/dry_run/synth_retry"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/01_synthesize_datasets.py --config config/exp06_config.yaml --endpoint http://127.0.0.1:41225/v1 --smoke --only d1 --max-rows-per-dataset 2 --max-retries 2 --data-dir results/dry_run/synth_retry",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 0.269,
+      "marks": [
+        "dry_run",
+        "mock_teacher_loopback",
+        "retry_parser"
+      ],
+      "stdout_tail": "[d1] 2/2 rows (resumed=0, fallback=0)\n{\n  \"experiment\": \"EXP-06\",\n  \"generated_at\": \"2026-12-15T15:10:49Z\",\n  \"endpoint\": \"http://127.0.0.1:41225/v1\",\n  \"model\": \"local-teacher\",\n  \"seed\": 42,\n  \"smoke\": true,\n  \"max_rows_per_dataset\": 2,\n  \"datasets\": {\n    \"d1\": {\n      \"dataset\": \"d1\",\n      \"label\": \"D1\",\n      \"rows\": 2,\n      \"target\": 2,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_retry/raw/d1_raw.jsonl\",\n      \"sha256\": \"deace49c3337a154db1df4f0b80d52a75dc822a6f7d8b6782dc4768f2de1436a\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 2,\n        \"seed_fallback\": 0\n      },\n      \"category_counts\": {\n        \"pos\": 2,\n        \"easy_neg\": 0,\n        \"hard_neg\": 0\n      }\n    }\n  },\n  \"endpoint_probe_before\": {\n    \"reachable\": true,\n    \"url\": \"http://127.0.0.1:41225/v1/models\",\n    \"models\": {\n      \"object\": \"list\",\n      \"data\": [\n        {\n          \"id\": \"mock-teacher\",\n          \"object\": \"model\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"error\": null\n  }\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "requests": 3,
+        "row0_source": "teacher",
+        "row0_attempts": 2,
+        "row1_source": "teacher",
+        "row1_attempts": 1,
+        "all_valid": true
+      },
+      "passed": true
+    },
+    {
+      "name": "synthesize_seed_fallback_malformed_persistent",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/01_synthesize_datasets.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--endpoint",
+        "http://127.0.0.1:40747/v1",
+        "--smoke",
+        "--only",
+        "d1",
+        "--max-rows-per-dataset",
+        "1",
+        "--max-retries",
+        "1",
+        "--data-dir",
+        "results/dry_run/synth_fallback"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/01_synthesize_datasets.py --config config/exp06_config.yaml --endpoint http://127.0.0.1:40747/v1 --smoke --only d1 --max-rows-per-dataset 1 --max-retries 1 --data-dir results/dry_run/synth_fallback",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 0.269,
+      "marks": [
+        "dry_run",
+        "mock_teacher_loopback",
+        "fallback_validation"
+      ],
+      "stdout_tail": "[d1] 1/1 rows (resumed=0, fallback=1)\n{\n  \"experiment\": \"EXP-06\",\n  \"generated_at\": \"2026-12-15T15:10:50Z\",\n  \"endpoint\": \"http://127.0.0.1:40747/v1\",\n  \"model\": \"local-teacher\",\n  \"seed\": 42,\n  \"smoke\": true,\n  \"max_rows_per_dataset\": 1,\n  \"datasets\": {\n    \"d1\": {\n      \"dataset\": \"d1\",\n      \"label\": \"D1\",\n      \"rows\": 1,\n      \"target\": 1,\n      \"path\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_fallback/raw/d1_raw.jsonl\",\n      \"sha256\": \"e3fe04f3ba72fd873295e562c76ce8f6dd2c545b87fb6940383c264d0eca9953\",\n      \"source_counts\": {\n        \"existing_frozen\": 0,\n        \"resumed\": 0,\n        \"teacher\": 0,\n        \"seed_fallback\": 1\n      },\n      \"category_counts\": {\n        \"pos\": 1,\n        \"easy_neg\": 0,\n        \"hard_neg\": 0\n      }\n    }\n  },\n  \"endpoint_probe_before\": {\n    \"reachable\": true,\n    \"url\": \"http://127.0.0.1:40747/v1/models\",\n    \"models\": {\n      \"object\": \"list\",\n      \"data\": [\n        {\n          \"id\": \"mock-teacher\",\n          \"object\": \"model\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"error\": null\n  }\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "row0_source": "seed_fallback",
+        "row0_attempts": 1,
+        "row0_last_error": "json_decode_error",
+        "valid": true
+      },
+      "passed": true
+    },
+    {
+      "name": "train_tiny_cpu_d1",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/03_train_lora.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--dataset",
+        "d1",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--output",
+        "results/dry_run/adapters/lora_d1",
+        "--smoke",
+        "--max-rows",
+        "16",
+        "--max-steps",
+        "1",
+        "--eval-every-steps",
+        "1",
+        "--device",
+        "cpu",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/03_train_lora.py --config config/exp06_config.yaml --dataset d1 --data-dir results/dry_run/fixture_data --model results/dry_run/tiny_model --output results/dry_run/adapters/lora_d1 --smoke --max-rows 16 --max-steps 1 --eval-every-steps 1 --device cpu --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 8.159,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "labels_minus_100_asserted"
+      ],
+      "stdout_tail": "[train d1] step=1 epoch=1.00 train_loss=6.2405 eval_loss=6.2384 best_eval_loss=6.2384 bad_evals=0\n{\n  \"training_metrics\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d1/training_metrics.json\",\n  \"steps\": 1,\n  \"masking_verification\": {\n    \"assistant_only_loss\": true,\n    \"checked_examples\": 16\n  },\n  \"early_stopped\": false,\n  \"early_stop_epoch\": 1,\n  \"train_loss\": 6.2405009269714355,\n  \"eval_loss\": 6.238421519597371,\n  \"peak_rss_gib\": 0.5389862060546875,\n  \"wall_time_sec\": 5.465610220000599,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "model_source": "cli_local_path",
+        "tiny_params": 172416,
+        "global_steps": 1,
+        "train_loss": 6.2405009269714355,
+        "eval_loss": 6.238421519597371,
+        "early_stop_epoch": 1,
+        "masking_verification": {
+          "assistant_only_loss": true,
+          "checked_examples": 16,
+          "prompt_tokens_all_minus_100": true,
+          "assistant_tokens_all_labeled": true,
+          "sample": {
+            "prompt_len": 134,
+            "total_len": 171,
+            "prompt_labels_all_minus_100": true,
+            "first_assistant_label": 428,
+            "last_label": 202
+          }
+        },
+        "hyperparameters": {
+          "r": 16,
+          "alpha": 32,
+          "lr": 0.0002,
+          "eff_batch": 16,
+          "warmup_steps": 15,
+          "max_epochs": 1,
+          "patience": 2
+        },
+        "precision": {
+          "bfloat16_requested": true,
+          "bfloat16_used": false,
+          "torch_dtype": "float32",
+          "autocast_enabled": false,
+          "fallback_reason": "cpu_device_fp32_fallback"
+        },
+        "peak_rss_gib": 0.5389862060546875,
+        "wall_time_sec": 5.465610220000599,
+        "adapter_files": [
+          "README.md",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "tokenizer",
+          "trainer_state.json",
+          "training_args.json",
+          "training_metrics.json"
+        ],
+        "dry_run": true
+      },
+      "passed": true
+    },
+    {
+      "name": "train_tiny_cpu_d2",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/03_train_lora.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--dataset",
+        "d2",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--output",
+        "results/dry_run/adapters/lora_d2",
+        "--smoke",
+        "--max-rows",
+        "16",
+        "--max-steps",
+        "1",
+        "--eval-every-steps",
+        "1",
+        "--device",
+        "cpu",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/03_train_lora.py --config config/exp06_config.yaml --dataset d2 --data-dir results/dry_run/fixture_data --model results/dry_run/tiny_model --output results/dry_run/adapters/lora_d2 --smoke --max-rows 16 --max-steps 1 --eval-every-steps 1 --device cpu --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 10.044,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "labels_minus_100_asserted"
+      ],
+      "stdout_tail": "[train d2] step=1 epoch=1.00 train_loss=6.2439 eval_loss=6.2384 best_eval_loss=6.2384 bad_evals=0\n{\n  \"training_metrics\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d2/training_metrics.json\",\n  \"steps\": 1,\n  \"masking_verification\": {\n    \"assistant_only_loss\": true,\n    \"checked_examples\": 16\n  },\n  \"early_stopped\": false,\n  \"early_stop_epoch\": 1,\n  \"train_loss\": 6.243890583515167,\n  \"eval_loss\": 6.238421519597371,\n  \"peak_rss_gib\": 0.5492362976074219,\n  \"wall_time_sec\": 7.200282165000317,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "model_source": "cli_local_path",
+        "tiny_params": 172416,
+        "global_steps": 1,
+        "train_loss": 6.243890583515167,
+        "eval_loss": 6.238421519597371,
+        "early_stop_epoch": 1,
+        "masking_verification": {
+          "assistant_only_loss": true,
+          "checked_examples": 16,
+          "prompt_tokens_all_minus_100": true,
+          "assistant_tokens_all_labeled": true,
+          "sample": {
+            "prompt_len": 134,
+            "total_len": 220,
+            "prompt_labels_all_minus_100": true,
+            "first_assistant_label": 428,
+            "last_label": 202
+          }
+        },
+        "hyperparameters": {
+          "r": 16,
+          "alpha": 32,
+          "lr": 0.0002,
+          "eff_batch": 16,
+          "warmup_steps": 15,
+          "max_epochs": 1,
+          "patience": 2
+        },
+        "precision": {
+          "bfloat16_requested": true,
+          "bfloat16_used": false,
+          "torch_dtype": "float32",
+          "autocast_enabled": false,
+          "fallback_reason": "cpu_device_fp32_fallback"
+        },
+        "peak_rss_gib": 0.5492362976074219,
+        "wall_time_sec": 7.200282165000317,
+        "adapter_files": [
+          "README.md",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "tokenizer",
+          "trainer_state.json",
+          "training_args.json",
+          "training_metrics.json"
+        ],
+        "dry_run": true
+      },
+      "passed": true
+    },
+    {
+      "name": "train_tiny_cpu_d3",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/03_train_lora.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--dataset",
+        "d3",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--output",
+        "results/dry_run/adapters/lora_d3",
+        "--smoke",
+        "--max-rows",
+        "16",
+        "--max-steps",
+        "1",
+        "--eval-every-steps",
+        "1",
+        "--device",
+        "cpu",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/03_train_lora.py --config config/exp06_config.yaml --dataset d3 --data-dir results/dry_run/fixture_data --model results/dry_run/tiny_model --output results/dry_run/adapters/lora_d3 --smoke --max-rows 16 --max-steps 1 --eval-every-steps 1 --device cpu --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 9.289,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "labels_minus_100_asserted"
+      ],
+      "stdout_tail": "[train d3] step=1 epoch=1.00 train_loss=6.2457 eval_loss=6.2384 best_eval_loss=6.2384 bad_evals=0\n{\n  \"training_metrics\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d3/training_metrics.json\",\n  \"steps\": 1,\n  \"masking_verification\": {\n    \"assistant_only_loss\": true,\n    \"checked_examples\": 16\n  },\n  \"early_stopped\": false,\n  \"early_stop_epoch\": 1,\n  \"train_loss\": 6.245735764503479,\n  \"eval_loss\": 6.238421519597371,\n  \"peak_rss_gib\": 0.5484619140625,\n  \"wall_time_sec\": 5.961732341998868,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "model_source": "cli_local_path",
+        "tiny_params": 172416,
+        "global_steps": 1,
+        "train_loss": 6.245735764503479,
+        "eval_loss": 6.238421519597371,
+        "early_stop_epoch": 1,
+        "masking_verification": {
+          "assistant_only_loss": true,
+          "checked_examples": 16,
+          "prompt_tokens_all_minus_100": true,
+          "assistant_tokens_all_labeled": true,
+          "sample": {
+            "prompt_len": 134,
+            "total_len": 212,
+            "prompt_labels_all_minus_100": true,
+            "first_assistant_label": 428,
+            "last_label": 202
+          }
+        },
+        "hyperparameters": {
+          "r": 16,
+          "alpha": 32,
+          "lr": 0.0002,
+          "eff_batch": 16,
+          "warmup_steps": 15,
+          "max_epochs": 1,
+          "patience": 2
+        },
+        "precision": {
+          "bfloat16_requested": true,
+          "bfloat16_used": false,
+          "torch_dtype": "float32",
+          "autocast_enabled": false,
+          "fallback_reason": "cpu_device_fp32_fallback"
+        },
+        "peak_rss_gib": 0.5484619140625,
+        "wall_time_sec": 5.961732341998868,
+        "adapter_files": [
+          "README.md",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "tokenizer",
+          "trainer_state.json",
+          "training_args.json",
+          "training_metrics.json"
+        ],
+        "dry_run": true
+      },
+      "passed": true
+    },
+    {
+      "name": "eval_tiny_cpu_base",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/04_eval_deterministic.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--run-id",
+        "base",
+        "--adapter",
+        "none",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--device",
+        "cpu",
+        "--max-new-tokens",
+        "16",
+        "--canary-max-new-tokens",
+        "16",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/04_eval_deterministic.py --config config/exp06_config.yaml --run-id base --adapter none --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/artifacts --model results/dry_run/tiny_model --device cpu --max-new-tokens 16 --canary-max-new-tokens 16 --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 8.611,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "greedy_temp_0"
+      ],
+      "stdout_tail": "[eval base] 12/12 rows\n{\n  \"eval_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_base.json\",\n  \"run\": \"Base\",\n  \"json_valid_rate\": 0.0,\n  \"precision\": 0.0,\n  \"recall\": 0.0,\n  \"f1_global\": 0.0,\n  \"fp_easy_rate\": 0.0,\n  \"fp_hard_rate\": 0.0,\n  \"output_distinct_2\": 0.0,\n  \"output_top3_prefix_pct\": 0.0,\n  \"failures_total\": 12,\n  \"failures_written\": 10,\n  \"canary_loop_detected\": false,\n  \"peak_rss_gib\": 0.4995918273925781,\n  \"wall_time_sec\": 5.742115884000668,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n",
+      "observed": {
+        "json_valid_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_global": 0.0,
+        "fp_easy_rate": 0.0,
+        "fp_hard_rate": 0.0,
+        "output_distinct_2": 0.0,
+        "output_top3_prefix_pct": 0.0,
+        "decoding": {
+          "temperature": 0.0,
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 16,
+          "max_input_tokens": 1024
+        },
+        "val_rows": 12,
+        "failures_total": 12,
+        "failures_written": 10,
+        "predictions_rows": 12,
+        "canary_loop_detected": false,
+        "peak_rss_gib": 0.4995918273925781,
+        "wall_time_sec": 5.742115884000668,
+        "failure_types_sample": [
+          "invalid_json"
+        ],
+        "adv_g5_model": null
+      },
+      "passed": true
+    },
+    {
+      "name": "eval_tiny_cpu_d1",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/04_eval_deterministic.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--run-id",
+        "d1",
+        "--adapter",
+        "results/dry_run/adapters/lora_d1",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--device",
+        "cpu",
+        "--max-new-tokens",
+        "16",
+        "--canary-max-new-tokens",
+        "16",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/04_eval_deterministic.py --config config/exp06_config.yaml --run-id d1 --adapter results/dry_run/adapters/lora_d1 --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/artifacts --model results/dry_run/tiny_model --device cpu --max-new-tokens 16 --canary-max-new-tokens 16 --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 11.384,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "greedy_temp_0"
+      ],
+      "stdout_tail": "[eval d1] 12/12 rows\n{\n  \"eval_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_d1.json\",\n  \"run\": \"D1\",\n  \"json_valid_rate\": 0.0,\n  \"precision\": 0.0,\n  \"recall\": 0.0,\n  \"f1_global\": 0.0,\n  \"fp_easy_rate\": 0.0,\n  \"fp_hard_rate\": 0.0,\n  \"output_distinct_2\": 0.0,\n  \"output_top3_prefix_pct\": 0.0,\n  \"failures_total\": 12,\n  \"failures_written\": 10,\n  \"canary_loop_detected\": false,\n  \"peak_rss_gib\": 0.5087852478027344,\n  \"wall_time_sec\": 8.155517975999828,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "json_valid_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_global": 0.0,
+        "fp_easy_rate": 0.0,
+        "fp_hard_rate": 0.0,
+        "output_distinct_2": 0.0,
+        "output_top3_prefix_pct": 0.0,
+        "decoding": {
+          "temperature": 0.0,
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 16,
+          "max_input_tokens": 1024
+        },
+        "val_rows": 12,
+        "failures_total": 12,
+        "failures_written": 10,
+        "predictions_rows": 12,
+        "canary_loop_detected": false,
+        "peak_rss_gib": 0.5087852478027344,
+        "wall_time_sec": 8.155517975999828,
+        "failure_types_sample": [
+          "invalid_json"
+        ],
+        "adv_g5_model": null
+      },
+      "passed": true
+    },
+    {
+      "name": "eval_tiny_cpu_d2",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/04_eval_deterministic.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--run-id",
+        "d2",
+        "--adapter",
+        "results/dry_run/adapters/lora_d2",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--device",
+        "cpu",
+        "--max-new-tokens",
+        "16",
+        "--canary-max-new-tokens",
+        "16",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/04_eval_deterministic.py --config config/exp06_config.yaml --run-id d2 --adapter results/dry_run/adapters/lora_d2 --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/artifacts --model results/dry_run/tiny_model --device cpu --max-new-tokens 16 --canary-max-new-tokens 16 --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 10.351,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "greedy_temp_0"
+      ],
+      "stdout_tail": "[eval d2] 12/12 rows\n{\n  \"eval_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_d2.json\",\n  \"run\": \"D2\",\n  \"json_valid_rate\": 0.0,\n  \"precision\": 0.0,\n  \"recall\": 0.0,\n  \"f1_global\": 0.0,\n  \"fp_easy_rate\": 0.0,\n  \"fp_hard_rate\": 0.0,\n  \"output_distinct_2\": 0.0,\n  \"output_top3_prefix_pct\": 0.0,\n  \"failures_total\": 12,\n  \"failures_written\": 10,\n  \"canary_loop_detected\": false,\n  \"peak_rss_gib\": 0.5089492797851562,\n  \"wall_time_sec\": 6.220980244999737,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "json_valid_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_global": 0.0,
+        "fp_easy_rate": 0.0,
+        "fp_hard_rate": 0.0,
+        "output_distinct_2": 0.0,
+        "output_top3_prefix_pct": 0.0,
+        "decoding": {
+          "temperature": 0.0,
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 16,
+          "max_input_tokens": 1024
+        },
+        "val_rows": 12,
+        "failures_total": 12,
+        "failures_written": 10,
+        "predictions_rows": 12,
+        "canary_loop_detected": false,
+        "peak_rss_gib": 0.5089492797851562,
+        "wall_time_sec": 6.220980244999737,
+        "failure_types_sample": [
+          "invalid_json"
+        ],
+        "adv_g5_model": null
+      },
+      "passed": true
+    },
+    {
+      "name": "eval_tiny_cpu_d3",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/04_eval_deterministic.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--run-id",
+        "d3",
+        "--adapter",
+        "results/dry_run/adapters/lora_d3",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--device",
+        "cpu",
+        "--max-new-tokens",
+        "16",
+        "--canary-max-new-tokens",
+        "16",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/04_eval_deterministic.py --config config/exp06_config.yaml --run-id d3 --adapter results/dry_run/adapters/lora_d3 --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/artifacts --model results/dry_run/tiny_model --device cpu --max-new-tokens 16 --canary-max-new-tokens 16 --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 8.658,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "greedy_temp_0"
+      ],
+      "stdout_tail": "[eval d3] 12/12 rows\n{\n  \"eval_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_d3.json\",\n  \"run\": \"D3\",\n  \"json_valid_rate\": 0.0,\n  \"precision\": 0.0,\n  \"recall\": 0.0,\n  \"f1_global\": 0.0,\n  \"fp_easy_rate\": 0.0,\n  \"fp_hard_rate\": 0.0,\n  \"output_distinct_2\": 0.0,\n  \"output_top3_prefix_pct\": 0.0,\n  \"failures_total\": 12,\n  \"failures_written\": 10,\n  \"canary_loop_detected\": false,\n  \"peak_rss_gib\": 0.5088348388671875,\n  \"wall_time_sec\": 5.870093117000579,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "json_valid_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_global": 0.0,
+        "fp_easy_rate": 0.0,
+        "fp_hard_rate": 0.0,
+        "output_distinct_2": 0.0,
+        "output_top3_prefix_pct": 0.0,
+        "decoding": {
+          "temperature": 0.0,
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 16,
+          "max_input_tokens": 1024
+        },
+        "val_rows": 12,
+        "failures_total": 12,
+        "failures_written": 10,
+        "predictions_rows": 12,
+        "canary_loop_detected": false,
+        "peak_rss_gib": 0.5088348388671875,
+        "wall_time_sec": 5.870093117000579,
+        "failure_types_sample": [
+          "invalid_json"
+        ],
+        "adv_g5_model": null
+      },
+      "passed": true
+    },
+    {
+      "name": "e2e_g5_mock_5turn",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/05_e2e_guardrail_check.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--mock",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/05_e2e_guardrail_check.py --config config/exp06_config.yaml --mock --artifacts-dir results/dry_run/artifacts --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 4.414,
+      "marks": [
+        "dry_run",
+        "mock",
+        "gate_g5"
+      ],
+      "stdout_tail": "{\n  \"output\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/e2e_guardrail.json\",\n  \"mode\": \"mock\",\n  \"turns\": 5,\n  \"distinct_token_ratio\": 0.7538461538461538,\n  \"repetition_loops\": 0,\n  \"gate_g5_pass\": true,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "mode": "mock",
+        "mock": true,
+        "turns": 5,
+        "distinct_token_ratio": 0.7538461538461538,
+        "repetition_loops": 0,
+        "gate_g5_pass": true,
+        "dry_run": true
+      },
+      "passed": true
+    },
+    {
+      "name": "e2e_g5_pytorch_tiny_adapter_5turn",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/05_e2e_guardrail_check.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--adapter",
+        "results/dry_run/adapters/lora_d3",
+        "--model",
+        "results/dry_run/tiny_model",
+        "--artifacts-dir",
+        "results/dry_run/e2e_real_check",
+        "--max-new-tokens",
+        "12",
+        "--device",
+        "cpu",
+        "--dry-run"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/05_e2e_guardrail_check.py --config config/exp06_config.yaml --adapter results/dry_run/adapters/lora_d3 --model results/dry_run/tiny_model --artifacts-dir results/dry_run/e2e_real_check --max-new-tokens 12 --device cpu --dry-run",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 10.168,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "gate_g5",
+        "pytorch_adapter"
+      ],
+      "stdout_tail": "{\n  \"output\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/e2e_real_check/e2e_guardrail.json\",\n  \"mode\": \"pytorch_adapter\",\n  \"turns\": 5,\n  \"distinct_token_ratio\": 0.8095238095238095,\n  \"repetition_loops\": 0,\n  \"gate_g5_pass\": true,\n  \"dry_run\": true\n}\n",
+      "stderr_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "observed": {
+        "mode": "pytorch_adapter",
+        "adapter_loaded": true,
+        "turns": 5,
+        "distinct_token_ratio": 0.8095238095238095,
+        "repetition_loops": 0,
+        "gate_g5_pass": true,
+        "dry_run": true
+      },
+      "passed": true
+    },
+    {
+      "name": "build_report_dry_run",
+      "cmd": [
+        "/tmp/opencode/staging-venv/bin/python",
+        "src/06_build_report.py",
+        "--config",
+        "config/exp06_config.yaml",
+        "--data-dir",
+        "results/dry_run/fixture_data",
+        "--artifacts-dir",
+        "results/dry_run/artifacts",
+        "--adapters-dir",
+        "results/dry_run/adapters"
+      ],
+      "shell": "/tmp/opencode/staging-venv/bin/python src/06_build_report.py --config config/exp06_config.yaml --data-dir results/dry_run/fixture_data --artifacts-dir results/dry_run/artifacts --adapters-dir results/dry_run/adapters",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse",
+      "exit_code": 0,
+      "duration_sec": 0.238,
+      "marks": [
+        "dry_run",
+        "tiny_random_qwen3_cpu",
+        "mock_e2e"
+      ],
+      "stdout_tail": "{\n  \"metrics\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/metrics.json\",\n  \"summary_table\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/summary_table.md\",\n  \"failures_10\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/failures_10.jsonl\",\n  \"failures_total_lines\": 40,\n  \"failures_per_adapter\": {\n    \"Base\": 10,\n    \"D1\": 10,\n    \"D2\": 10,\n    \"D3\": 10\n  },\n  \"case_studies\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/case_studies_5.md\",\n  \"case_studies_verified_count\": 0,\n  \"is_dry_run\": true,\n  \"warnings\": [\n    \"verified hard-negative case studies: 0/5\"\n  ],\n  \"hypothesis_checks\": {\n    \"H1_latent_duplication_and_mode_collapse_D1\": true,\n    \"H2_bayesian_false_positive_bias\": false,\n    \"H3_entropy_beats_volume\": false,\n    \"H4_hard_negatives_sharpen_boundary\": false,\n    \"H5_loss_decoupling_split_hygiene_canary\": false\n  }\n}\n",
+      "stderr_tail": "",
+      "observed": {
+        "is_dry_run": true,
+        "dry_run_note": "DRY-RUN OUTPUT — NOT FINAL SPARK RESULTS (tiny/mock CPU artifacts)",
+        "runs_present": [
+          "Base",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "required_run_keys_present": true,
+        "failures_10_total_lines": 40,
+        "failures_10_per_adapter": {
+          "Base": 10,
+          "D1": 10,
+          "D2": 10,
+          "D3": 10
+        },
+        "summary_has_dry_run_banner": true,
+        "summary_rows_D1_D2_D3": true,
+        "case_studies_verified_count": 0,
+        "case_studies_note": "0 verified in dry-run because tiny random model outputs invalid JSON; builder writes explicit non-fabrication note; unit test verifies 5-case rendering with synthetic predictions.",
+        "case_studies_no_fabrication_note_present": true,
+        "e2e_g5": {
+          "present": true,
+          "gate_g5_pass": true,
+          "distinct_token_ratio": 0.7538461538461538,
+          "repetition_loops": 0,
+          "mode": "mock"
+        },
+        "hypothesis_checks": {
+          "H1_latent_duplication_and_mode_collapse_D1": true,
+          "H2_bayesian_false_positive_bias": false,
+          "H3_entropy_beats_volume": false,
+          "H4_hard_negatives_sharpen_boundary": false,
+          "H5_loss_decoupling_split_hygiene_canary": false
+        },
+        "warnings": [
+          "verified hard-negative case studies: 0/5"
+        ],
+        "canary_runs": [
+          "Base",
+          "D1",
+          "D2",
+          "D3"
+        ]
+      },
+      "passed": true
+    }
+  ]
+}

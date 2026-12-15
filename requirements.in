@@ -1,0 +1,31 @@
+# EXP-06 direct dependencies (cold staging + DGX Spark hot burst)
+# Install into an isolated venv: ~/lab-ia-local/exp-06/.venv (never ~/lora_venv)
+# See requirements.lock for the exact freeze exported from the shared laptop staging venv.
+
+# Core training / inference (on Spark install the CUDA aarch64 wheel from the PyTorch cu128 index)
+torch
+transformers>=4.51,<5.0
+peft>=0.15
+accelerate>=1.5
+datasets>=3.4
+trl                     # installed in staging; scripts do not require it at runtime
+tokenizers
+safetensors
+sentencepiece
+protobuf
+
+# Audit / NLP / metrics
+numpy
+scikit-learn
+# Optional embedding backend (transformers AutoModel mean-pooling path is primary;
+# sentence-transformers is optional and NOT installed in the laptop staging venv)
+# sentence-transformers
+
+# HTTP client / teacher endpoint (synthesis also has a stdlib urllib path)
+httpx
+# openai                # optional; unused by scripts
+
+# Telemetry / config
+psutil
+PyYAML
+# nvidia-ml-py           # optional (provides pynvml); torch.cuda telemetry is used when absent

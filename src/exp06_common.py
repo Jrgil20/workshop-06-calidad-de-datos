@@ -1059,8 +1059,6 @@ def resolve_student_model(
     local_dir = Path(os.path.expanduser(str(student.get("primary_local_dir", "/home/ucab-spark1/models/qwen3-4b-instruct"))))
     has_config = (local_dir / "config.json").is_file()
     has_weights = any(local_dir.glob("*.safetensors")) if local_dir.is_dir() else False
-    if len(local_dir.parents) > 0:  # avoid trailing slash issues on nonexistent paths
-        pass
     if local_dir.is_dir() and has_config and has_weights:
         return {
             "model": str(local_dir),

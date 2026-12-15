@@ -1,0 +1,427 @@
+{
+  "experiment": "EXP-06",
+  "stage": "report",
+  "generated_at": "2026-12-15T15:12:11Z",
+  "seed": 42,
+  "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+  "is_dry_run": true,
+  "dry_run_note": "DRY-RUN OUTPUT — NOT FINAL SPARK RESULTS (tiny/mock CPU artifacts)",
+  "schema": {
+    "units": {
+      "rates_and_scores": "fraction 0..1 (json_valid_rate, precision, recall, f1_global, fp_easy_rate, fp_hard_rate, output_distinct_2)",
+      "output_top3_prefix_pct": "percent 0..100",
+      "audit_pct_fields": "percent 0..100 (negatives_pct, hard_negatives_pct, top3_prefix_pct)",
+      "audit_cosine_rate": "fraction 0..1"
+    },
+    "required_run_fields": [
+      "seed",
+      "git_commit",
+      "train_loss",
+      "eval_loss",
+      "train_loss_series",
+      "eval_loss_series",
+      "early_stop_epoch",
+      "json_valid_rate",
+      "precision",
+      "recall",
+      "f1_global",
+      "fp_easy_rate",
+      "fp_hard_rate",
+      "output_distinct_2",
+      "output_top3_prefix_pct",
+      "peak_cuda_gib",
+      "peak_rss_gib",
+      "wall_time_sec"
+    ]
+  },
+  "sources": {
+    "audit_report": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/audit_report.json",
+    "eval_files": {
+      "base": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_base.json",
+      "d1": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_d1.json",
+      "d2": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_d2.json",
+      "d3": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/eval_d3.json"
+    },
+    "adapters_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters",
+    "failures_10": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/failures_10.jsonl",
+    "summary_table": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/summary_table.md",
+    "case_studies": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/case_studies_5.md",
+    "canary_outputs": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/canary_outputs.json",
+    "e2e_guardrail": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/e2e_guardrail.json"
+  },
+  "runs": {
+    "Base": {
+      "run_id": "base",
+      "run_label": "Base",
+      "seed": 42,
+      "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+      "dry_run": true,
+      "training_metrics_available": false,
+      "train_loss": null,
+      "eval_loss": null,
+      "train_loss_series": null,
+      "eval_loss_series": null,
+      "early_stop_epoch": null,
+      "json_valid_rate": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_global": 0.0,
+      "fp_easy_rate": 0.0,
+      "fp_hard_rate": 0.0,
+      "output_distinct_2": 0.0,
+      "output_top3_prefix_pct": 0.0,
+      "output_top3_prefix_most_common": "",
+      "output_motivo_length_mean": 0.0,
+      "output_motivo_length_std": 0.0,
+      "output_motivo_count": 0,
+      "val_rows": 12,
+      "val_sha256": "9a6c365d1090e6f479dc3791bfe7d5ef80652e0f53f182fd4eafbb650c05675e",
+      "adapter": "none",
+      "adapter_loaded": false,
+      "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+      "device": "cpu",
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 16,
+        "max_input_tokens": 1024
+      },
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "tn": 6,
+      "fp_easy_count": 0,
+      "fp_hard_count": 0,
+      "pos_total": 6,
+      "easy_neg_total": 3,
+      "hard_neg_total": 3,
+      "failures_total": 12,
+      "failures_written": 10,
+      "canary_loop_detected": false,
+      "canary_output": "� eestado\r� di bloques espaso9enesa9enesa9",
+      "eval_wall_time_sec": 5.742115884000668,
+      "peak_cuda_gib": 0.0,
+      "peak_rss_gib": 0.4995918273925781,
+      "wall_time_sec": 5.742115884000668
+    },
+    "D1": {
+      "run_id": "d1",
+      "run_label": "D1",
+      "seed": 42,
+      "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+      "dry_run": true,
+      "training_metrics_available": true,
+      "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+      "model_source": "cli_local_path",
+      "device": "cpu",
+      "precision": 0.0,
+      "train_loss": 6.2405009269714355,
+      "eval_loss": 6.238421519597371,
+      "train_loss_series": [
+        {
+          "step": 1,
+          "epoch": 1.0,
+          "loss": 6.2405009269714355,
+          "lr": 1.3333333333333333e-05
+        }
+      ],
+      "eval_loss_series": [
+        {
+          "step": 1,
+          "epoch": 1.0,
+          "eval_loss": 6.238421519597371
+        }
+      ],
+      "early_stop_epoch": 1,
+      "early_stopped": false,
+      "best_eval_loss": 6.238421519597371,
+      "masking_verification": {
+        "checked_examples": 16,
+        "prompt_tokens_all_minus_100": true,
+        "assistant_tokens_all_labeled": true,
+        "assistant_only_loss": true,
+        "prompt_tokens_total": 2144,
+        "assistant_tokens_total": 592,
+        "label_ignore_index": -100,
+        "sample": {
+          "prompt_len": 134,
+          "total_len": 171,
+          "prompt_labels_all_minus_100": true,
+          "first_assistant_label": 428,
+          "last_label": 202
+        },
+        "boundary_modes": [
+          "token_prefix"
+        ]
+      },
+      "train_wall_time_sec": 5.465610220000599,
+      "train_peak_cuda_gib": 0.0,
+      "train_peak_rss_gib": 0.5389862060546875,
+      "json_valid_rate": 0.0,
+      "recall": 0.0,
+      "f1_global": 0.0,
+      "fp_easy_rate": 0.0,
+      "fp_hard_rate": 0.0,
+      "output_distinct_2": 0.0,
+      "output_top3_prefix_pct": 0.0,
+      "output_top3_prefix_most_common": "",
+      "output_motivo_length_mean": 0.0,
+      "output_motivo_length_std": 0.0,
+      "output_motivo_count": 0,
+      "val_rows": 12,
+      "val_sha256": "9a6c365d1090e6f479dc3791bfe7d5ef80652e0f53f182fd4eafbb650c05675e",
+      "adapter": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d1",
+      "adapter_loaded": true,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 16,
+        "max_input_tokens": 1024
+      },
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "tn": 6,
+      "fp_easy_count": 0,
+      "fp_hard_count": 0,
+      "pos_total": 6,
+      "easy_neg_total": 3,
+      "hard_neg_total": 3,
+      "failures_total": 12,
+      "failures_written": 10,
+      "canary_loop_detected": false,
+      "canary_output": "� eestado\r� di bloques espaso9enesa9enesa9",
+      "eval_wall_time_sec": 8.155517975999828,
+      "peak_cuda_gib": 0.0,
+      "peak_rss_gib": 0.5389862060546875,
+      "wall_time_sec": 13.621128196000427
+    },
+    "D2": {
+      "run_id": "d2",
+      "run_label": "D2",
+      "seed": 42,
+      "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+      "dry_run": true,
+      "training_metrics_available": true,
+      "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+      "model_source": "cli_local_path",
+      "device": "cpu",
+      "precision": 0.0,
+      "train_loss": 6.243890583515167,
+      "eval_loss": 6.238421519597371,
+      "train_loss_series": [
+        {
+          "step": 1,
+          "epoch": 1.0,
+          "loss": 6.243890583515167,
+          "lr": 1.3333333333333333e-05
+        }
+      ],
+      "eval_loss_series": [
+        {
+          "step": 1,
+          "epoch": 1.0,
+          "eval_loss": 6.238421519597371
+        }
+      ],
+      "early_stop_epoch": 1,
+      "early_stopped": false,
+      "best_eval_loss": 6.238421519597371,
+      "masking_verification": {
+        "checked_examples": 16,
+        "prompt_tokens_all_minus_100": true,
+        "assistant_tokens_all_labeled": true,
+        "assistant_only_loss": true,
+        "prompt_tokens_total": 3258,
+        "assistant_tokens_total": 2973,
+        "label_ignore_index": -100,
+        "sample": {
+          "prompt_len": 134,
+          "total_len": 220,
+          "prompt_labels_all_minus_100": true,
+          "first_assistant_label": 428,
+          "last_label": 202
+        },
+        "boundary_modes": [
+          "token_prefix"
+        ]
+      },
+      "train_wall_time_sec": 7.200282165000317,
+      "train_peak_cuda_gib": 0.0,
+      "train_peak_rss_gib": 0.5492362976074219,
+      "json_valid_rate": 0.0,
+      "recall": 0.0,
+      "f1_global": 0.0,
+      "fp_easy_rate": 0.0,
+      "fp_hard_rate": 0.0,
+      "output_distinct_2": 0.0,
+      "output_top3_prefix_pct": 0.0,
+      "output_top3_prefix_most_common": "",
+      "output_motivo_length_mean": 0.0,
+      "output_motivo_length_std": 0.0,
+      "output_motivo_count": 0,
+      "val_rows": 12,
+      "val_sha256": "9a6c365d1090e6f479dc3791bfe7d5ef80652e0f53f182fd4eafbb650c05675e",
+      "adapter": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d2",
+      "adapter_loaded": true,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 16,
+        "max_input_tokens": 1024
+      },
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "tn": 6,
+      "fp_easy_count": 0,
+      "fp_hard_count": 0,
+      "pos_total": 6,
+      "easy_neg_total": 3,
+      "hard_neg_total": 3,
+      "failures_total": 12,
+      "failures_written": 10,
+      "canary_loop_detected": false,
+      "canary_output": "� eestado\r� di bloques espaso9enesa9enesa9",
+      "eval_wall_time_sec": 6.220980244999737,
+      "peak_cuda_gib": 0.0,
+      "peak_rss_gib": 0.5492362976074219,
+      "wall_time_sec": 13.421262410000054
+    },
+    "D3": {
+      "run_id": "d3",
+      "run_label": "D3",
+      "seed": 42,
+      "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+      "dry_run": true,
+      "training_metrics_available": true,
+      "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+      "model_source": "cli_local_path",
+      "device": "cpu",
+      "precision": 0.0,
+      "train_loss": 6.245735764503479,
+      "eval_loss": 6.238421519597371,
+      "train_loss_series": [
+        {
+          "step": 1,
+          "epoch": 1.0,
+          "loss": 6.245735764503479,
+          "lr": 1.3333333333333333e-05
+        }
+      ],
+      "eval_loss_series": [
+        {
+          "step": 1,
+          "epoch": 1.0,
+          "eval_loss": 6.238421519597371
+        }
+      ],
+      "early_stop_epoch": 1,
+      "early_stopped": false,
+      "best_eval_loss": 6.238421519597371,
+      "masking_verification": {
+        "checked_examples": 16,
+        "prompt_tokens_all_minus_100": true,
+        "assistant_tokens_all_labeled": true,
+        "assistant_only_loss": true,
+        "prompt_tokens_total": 3269,
+        "assistant_tokens_total": 2917,
+        "label_ignore_index": -100,
+        "sample": {
+          "prompt_len": 134,
+          "total_len": 212,
+          "prompt_labels_all_minus_100": true,
+          "first_assistant_label": 428,
+          "last_label": 202
+        },
+        "boundary_modes": [
+          "token_prefix"
+        ]
+      },
+      "train_wall_time_sec": 5.961732341998868,
+      "train_peak_cuda_gib": 0.0,
+      "train_peak_rss_gib": 0.5484619140625,
+      "json_valid_rate": 0.0,
+      "recall": 0.0,
+      "f1_global": 0.0,
+      "fp_easy_rate": 0.0,
+      "fp_hard_rate": 0.0,
+      "output_distinct_2": 0.0,
+      "output_top3_prefix_pct": 0.0,
+      "output_top3_prefix_most_common": "",
+      "output_motivo_length_mean": 0.0,
+      "output_motivo_length_std": 0.0,
+      "output_motivo_count": 0,
+      "val_rows": 12,
+      "val_sha256": "9a6c365d1090e6f479dc3791bfe7d5ef80652e0f53f182fd4eafbb650c05675e",
+      "adapter": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d3",
+      "adapter_loaded": true,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 16,
+        "max_input_tokens": 1024
+      },
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "tn": 6,
+      "fp_easy_count": 0,
+      "fp_hard_count": 0,
+      "pos_total": 6,
+      "easy_neg_total": 3,
+      "hard_neg_total": 3,
+      "failures_total": 12,
+      "failures_written": 10,
+      "canary_loop_detected": false,
+      "canary_output": "� eestado\r� di bloques espaso9enesa9enesa9",
+      "eval_wall_time_sec": 5.870093117000579,
+      "peak_cuda_gib": 0.0,
+      "peak_rss_gib": 0.5484619140625,
+      "wall_time_sec": 11.831825458999447
+    }
+  },
+  "missing_canonical_runs": [],
+  "evaluated_adapters": [
+    "Base",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "failures_10": {
+    "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/failures_10.jsonl",
+    "exactly_10_per_evaluated_adapter": true,
+    "per_adapter_counts": {
+      "Base": 10,
+      "D1": 10,
+      "D2": 10,
+      "D3": 10
+    },
+    "total_lines": 40
+  },
+  "case_studies_verified_count": 0,
+  "case_studies_required": 5,
+  "case_studies_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/artifacts/case_studies_5.md",
+  "canary_loop_detected_any": false,
+  "e2e_g5": {
+    "present": true,
+    "gate_g5_pass": true,
+    "distinct_token_ratio": 0.7538461538461538,
+    "repetition_loops": 0,
+    "mode": "mock"
+  },
+  "hypothesis_checks": {
+    "H1_latent_duplication_and_mode_collapse_D1": true,
+    "H2_bayesian_false_positive_bias": false,
+    "H3_entropy_beats_volume": false,
+    "H4_hard_negatives_sharpen_boundary": false,
+    "H5_loss_decoupling_split_hygiene_canary": false
+  },
+  "warnings": [
+    "verified hard-negative case studies: 0/5"
+  ]
+}

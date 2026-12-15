@@ -1,0 +1,111 @@
+{
+  "experiment": "EXP-06",
+  "stage": "train",
+  "generated_at": "2026-12-15T15:11:16Z",
+  "run_id": "d3",
+  "dataset": "d3",
+  "seed": 42,
+  "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+  "dry_run": true,
+  "smoke": true,
+  "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+  "model_id": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+  "model_source": "cli_local_path",
+  "model_local_files_only": true,
+  "device": "cpu",
+  "gpu_name": null,
+  "precision": {
+    "bfloat16_requested": true,
+    "bfloat16_used": false,
+    "torch_dtype": "float32",
+    "autocast_enabled": false,
+    "fallback_reason": "cpu_device_fp32_fallback"
+  },
+  "hyperparameters": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "alpha_r_ratio": 2.0,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_steps": 15,
+    "weight_decay": 0.01,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "max_epochs": 1,
+    "max_seq_len": 1024,
+    "eval_every_steps": 1,
+    "patience": 2,
+    "gradient_checkpointing": true,
+    "planned_total_steps": 1,
+    "max_steps_override": 1
+  },
+  "model_params": {
+    "trainable": 32768,
+    "total": 172416,
+    "trainable_pct": 19.00519673348181
+  },
+  "dataset_rows": 16,
+  "train_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/curated/d3.jsonl",
+  "val_rows_used": 12,
+  "val_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/val_set_frozen.jsonl",
+  "global_steps": 1,
+  "train_loss": 6.245735764503479,
+  "eval_loss": 6.238421519597371,
+  "train_loss_series": [
+    {
+      "step": 1,
+      "epoch": 1.0,
+      "loss": 6.245735764503479,
+      "lr": 1.3333333333333333e-05
+    }
+  ],
+  "eval_loss_series": [
+    {
+      "step": 1,
+      "epoch": 1.0,
+      "eval_loss": 6.238421519597371
+    }
+  ],
+  "best_eval_loss": 6.238421519597371,
+  "best_step": 1,
+  "restored_best_checkpoint": true,
+  "early_stopped": false,
+  "early_stop_epoch": 1,
+  "early_stop_step": null,
+  "evals_without_improvement": 0,
+  "masking_verification": {
+    "checked_examples": 16,
+    "prompt_tokens_all_minus_100": true,
+    "assistant_tokens_all_labeled": true,
+    "assistant_only_loss": true,
+    "prompt_tokens_total": 3269,
+    "assistant_tokens_total": 2917,
+    "label_ignore_index": -100,
+    "sample": {
+      "prompt_len": 134,
+      "total_len": 212,
+      "prompt_labels_all_minus_100": true,
+      "first_assistant_label": 428,
+      "last_label": 202
+    },
+    "boundary_modes": [
+      "token_prefix"
+    ]
+  },
+  "peak_cuda_gib": 0.0,
+  "peak_rss_gib": 0.5484619140625,
+  "wall_time_sec": 5.961732341998868,
+  "adapter_output_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d3"
+}

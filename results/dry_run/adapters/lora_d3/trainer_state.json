@@ -1,0 +1,31 @@
+{
+  "global_step": 1,
+  "epoch": 1,
+  "best_eval_loss": 6.238421519597371,
+  "best_step": 1,
+  "early_stopped": false,
+  "early_stop_epoch": null,
+  "train_loss_series": [
+    {
+      "step": 1,
+      "epoch": 1.0,
+      "loss": 6.245735764503479,
+      "lr": 1.3333333333333333e-05
+    }
+  ],
+  "eval_loss_series": [
+    {
+      "step": 1,
+      "epoch": 1.0,
+      "eval_loss": 6.238421519597371
+    }
+  ],
+  "log_history": [
+    {
+      "step": 1,
+      "train_loss": 6.245735764503479,
+      "eval_loss": 6.238421519597371,
+      "lr": 1.3333333333333333e-05
+    }
+  ]
+}

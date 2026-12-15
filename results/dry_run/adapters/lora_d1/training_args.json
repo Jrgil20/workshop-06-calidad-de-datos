@@ -1,0 +1,46 @@
+{
+  "config_path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/config/exp06_config.yaml",
+  "dataset": "d1",
+  "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+  "output_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d1",
+  "hyperparameters": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "alpha_r_ratio": 2.0,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_steps": 15,
+    "weight_decay": 0.01,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "max_epochs": 1,
+    "max_seq_len": 1024,
+    "eval_every_steps": 1,
+    "patience": 2,
+    "gradient_checkpointing": true,
+    "planned_total_steps": 1,
+    "max_steps_override": 1
+  },
+  "precision": {
+    "bfloat16_requested": true,
+    "bfloat16_used": false,
+    "torch_dtype": "float32",
+    "autocast_enabled": false,
+    "fallback_reason": "cpu_device_fp32_fallback"
+  },
+  "seed": 42,
+  "smoke": true,
+  "dry_run": true
+}

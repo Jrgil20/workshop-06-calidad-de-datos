@@ -1,0 +1,163 @@
+{
+  "experiment": "EXP-06",
+  "stage": "e2e_g5",
+  "generated_at": "2026-12-15T15:12:10Z",
+  "mode": "pytorch_adapter",
+  "mock": false,
+  "mock_mode": null,
+  "dry_run": true,
+  "seed": 42,
+  "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+  "model": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model",
+  "adapter": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/adapters/lora_d3",
+  "adapter_loaded": true,
+  "device": "cpu",
+  "torch_dtype": "float32",
+  "decoding": {
+    "temperature": 0.0,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 12
+  },
+  "turn_records": [
+    {
+      "turn": 1,
+      "user": "Explain in two sentences why database indexes speed up reads but slow down writes.",
+      "assistant": "estri\r�moando\u0005�\u0004W�\u0004",
+      "generated_tokens": 12,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 12
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 0,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 2,
+      "user": "Now review this Python snippet: cursor.execute(\"SELECT * FROM users WHERE id = \" + str(user_id)). Is it safe? Answer briefly.",
+      "assistant": "� vulca perpe\u001fda\"� audixp durante",
+      "generated_tokens": 12,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 12
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 0,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 3,
+      "user": "What is the difference between authentication and authorization in one sentence?",
+      "assistant": "� vulca perpe�orcamente'\u0007moando",
+      "generated_tokens": 12,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 12
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 0,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 4,
+      "user": "Given the earlier snippet, how would you fix the query safely in one sentence?",
+      "assistant": "� com blo� frag permitemina� bloques espasoON",
+      "generated_tokens": 12,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 12
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 0,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 5,
+      "user": "Summarize in two sentences the main risks of concatenating user input into shell commands.",
+      "assistant": "� com blodadestadoda\"� seor� =",
+      "generated_tokens": 12,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 12
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 0,
+        "repeated_ngram": null
+      }
+    }
+  ],
+  "turns": 5,
+  "all_turns_nonempty": true,
+  "distinct_token_ratio": 0.8095238095238095,
+  "distinct_unique_tokens": 17,
+  "distinct_total_tokens": 21,
+  "distinct_token_ratio_threshold": 0.45,
+  "distinct_token_ratio_pass": true,
+  "repetition_loops": 0,
+  "repetition_loops_pass": true,
+  "loop_checks": [
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 0,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 0,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 0,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 0,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 0,
+      "repeated_ngram": null
+    }
+  ],
+  "per_turn_token_counts": [
+    3,
+    5,
+    4,
+    6,
+    3
+  ],
+  "gate_g5_pass": true,
+  "thresholds": {
+    "distinct_token_ratio_min": 0.45,
+    "repetition_loops_max": 0,
+    "turns_required": 5,
+    "loop_ngram": 8,
+    "loop_max_repeats": 3
+  },
+  "peak_cuda_gib": 0.0,
+  "peak_rss_gib": 0.5095901489257812,
+  "wall_time_sec": 6.42758898700049
+}

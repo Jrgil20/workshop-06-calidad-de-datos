@@ -1,0 +1,45 @@
+{
+  "experiment": "EXP-06",
+  "generated_at": "2026-12-15T15:10:49Z",
+  "endpoint": "http://127.0.0.1:41225/v1",
+  "model": "local-teacher",
+  "seed": 42,
+  "smoke": true,
+  "max_rows_per_dataset": 2,
+  "datasets": {
+    "d1": {
+      "dataset": "d1",
+      "label": "D1",
+      "rows": 2,
+      "target": 2,
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_retry/raw/d1_raw.jsonl",
+      "sha256": "deace49c3337a154db1df4f0b80d52a75dc822a6f7d8b6782dc4768f2de1436a",
+      "source_counts": {
+        "existing_frozen": 0,
+        "resumed": 0,
+        "teacher": 2,
+        "seed_fallback": 0
+      },
+      "category_counts": {
+        "pos": 2,
+        "easy_neg": 0,
+        "hard_neg": 0
+      }
+    }
+  },
+  "endpoint_probe_before": {
+    "reachable": true,
+    "url": "http://127.0.0.1:41225/v1/models",
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "mock-teacher",
+          "object": "model"
+        }
+      ],
+      "status": "ok"
+    },
+    "error": null
+  }
+}

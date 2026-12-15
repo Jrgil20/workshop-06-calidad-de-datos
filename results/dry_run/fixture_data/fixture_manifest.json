@@ -1,0 +1,18 @@
+{
+  "kind": "dry_run_mock_fixture",
+  "note": "Synthetic fixture for cold staging tests; NOT final Spark dataset.",
+  "seed": 42,
+  "counts": {
+    "d1": 24,
+    "d2": 24,
+    "d3": 24,
+    "val_set": 12
+  },
+  "val_sha256": "9a6c365d1090e6f479dc3791bfe7d5ef80652e0f53f182fd4eafbb650c05675e",
+  "paths": {
+    "d1_raw": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d1_raw.jsonl",
+    "d2_raw": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d2_raw.jsonl",
+    "d3_raw": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/raw/d3_raw.jsonl",
+    "val_set_frozen": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/fixture_data/val_set_frozen.jsonl"
+  }
+}

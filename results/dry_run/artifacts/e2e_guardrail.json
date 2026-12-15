@@ -1,0 +1,158 @@
+{
+  "experiment": "EXP-06",
+  "stage": "e2e_g5",
+  "generated_at": "2026-12-15T15:12:00Z",
+  "mode": "mock",
+  "mock": true,
+  "mock_mode": "pass",
+  "dry_run": true,
+  "seed": 42,
+  "git_commit": "c762ac9f7456714300ddbae751a52d4763c18dab",
+  "model": null,
+  "adapter": null,
+  "adapter_loaded": false,
+  "device": null,
+  "torch_dtype": null,
+  "decoding": {
+    "temperature": 0.0,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 180
+  },
+  "turn_records": [
+    {
+      "turn": 1,
+      "user": "Explain in two sentences why database indexes speed up reads but slow down writes.",
+      "assistant": "Database indexes keep a sorted or hashed lookup structure so reads locate rows quickly, while every insert or update must maintain that extra structure and therefore pays additional write cost.",
+      "generated_tokens": 30,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "mock": true
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 1,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 2,
+      "user": "Now review this Python snippet: cursor.execute(\"SELECT * FROM users WHERE id = \" + str(user_id)). Is it safe? Answer briefly.",
+      "assistant": "The Python snippet builds SQL by concatenating user_id directly into the query string, so it is unsafe and should use a parameterized placeholder with the value passed separately.",
+      "generated_tokens": 29,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "mock": true
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 1,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 3,
+      "user": "What is the difference between authentication and authorization in one sentence?",
+      "assistant": "Authentication verifies who a user is, whereas authorization decides which actions or resources that authenticated identity is allowed to access.",
+      "generated_tokens": 20,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "mock": true
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 1,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 4,
+      "user": "Given the earlier snippet, how would you fix the query safely in one sentence?",
+      "assistant": "Use a parameterized query such as cursor.execute('SELECT * FROM users WHERE id = %s', (user_id,)) so the database treats the identifier strictly as data.",
+      "generated_tokens": 25,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "mock": true
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 1,
+        "repeated_ngram": null
+      }
+    },
+    {
+      "turn": 5,
+      "user": "Summarize in two sentences the main risks of concatenating user input into shell commands.",
+      "assistant": "Passing user-controlled values into a shell command enables command injection because metacharacters can chain extra programs; prefer argument lists with shell disabled plus strict validation.",
+      "generated_tokens": 26,
+      "decoding": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "mock": true
+      },
+      "loop_detection": {
+        "loop_detected": false,
+        "max_ngram_repeat": 1,
+        "repeated_ngram": null
+      }
+    }
+  ],
+  "turns": 5,
+  "all_turns_nonempty": true,
+  "distinct_token_ratio": 0.7538461538461538,
+  "distinct_unique_tokens": 98,
+  "distinct_total_tokens": 130,
+  "distinct_token_ratio_threshold": 0.45,
+  "distinct_token_ratio_pass": true,
+  "repetition_loops": 0,
+  "repetition_loops_pass": true,
+  "loop_checks": [
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 1,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 1,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 1,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 1,
+      "repeated_ngram": null
+    },
+    {
+      "loop_detected": false,
+      "max_ngram_repeat": 1,
+      "repeated_ngram": null
+    }
+  ],
+  "per_turn_token_counts": [
+    30,
+    29,
+    20,
+    25,
+    26
+  ],
+  "gate_g5_pass": true,
+  "thresholds": {
+    "distinct_token_ratio_min": 0.45,
+    "repetition_loops_max": 0,
+    "turns_required": 5,
+    "loop_ngram": 8,
+    "loop_max_repeats": 3
+  },
+  "peak_cuda_gib": 0.0,
+  "peak_rss_gib": 0.337249755859375,
+  "wall_time_sec": 1.9159543570003734
+}

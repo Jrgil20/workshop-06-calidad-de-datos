@@ -1,0 +1,103 @@
+{
+  "experiment": "EXP-06",
+  "generated_at": "2026-12-15T15:10:47Z",
+  "endpoint": "http://127.0.0.1:42133/v1",
+  "model": "local-teacher",
+  "seed": 42,
+  "smoke": true,
+  "max_rows_per_dataset": 6,
+  "datasets": {
+    "d1": {
+      "dataset": "d1",
+      "label": "D1",
+      "rows": 6,
+      "target": 6,
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/raw/d1_raw.jsonl",
+      "sha256": "d1aec201699ff838b1c5792e6496336272293712212353acba7f332158acae28",
+      "source_counts": {
+        "existing_frozen": 0,
+        "resumed": 0,
+        "teacher": 6,
+        "seed_fallback": 0
+      },
+      "category_counts": {
+        "pos": 6,
+        "easy_neg": 0,
+        "hard_neg": 0
+      }
+    },
+    "d2": {
+      "dataset": "d2",
+      "label": "D2",
+      "rows": 6,
+      "target": 6,
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/raw/d2_raw.jsonl",
+      "sha256": "3df613033cca2ff9fafbc7d9975f29af5359da15eae46701b3355bb2543a17b0",
+      "source_counts": {
+        "existing_frozen": 0,
+        "resumed": 0,
+        "teacher": 6,
+        "seed_fallback": 0
+      },
+      "category_counts": {
+        "pos": 6,
+        "easy_neg": 0,
+        "hard_neg": 0
+      }
+    },
+    "d3": {
+      "dataset": "d3",
+      "label": "D3",
+      "rows": 6,
+      "target": 6,
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/raw/d3_raw.jsonl",
+      "sha256": "3f9e664b35a2ad9ed19c9727d13a534f636eefebb4d91b8f2752ca8ba7543e36",
+      "source_counts": {
+        "existing_frozen": 0,
+        "resumed": 0,
+        "teacher": 6,
+        "seed_fallback": 0
+      },
+      "category_counts": {
+        "pos": 4,
+        "easy_neg": 1,
+        "hard_neg": 1
+      }
+    },
+    "val": {
+      "dataset": "val",
+      "label": "val_set",
+      "rows": 6,
+      "target": 6,
+      "skipped_existing_frozen": false,
+      "path": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/synth_mock/val_set_frozen.jsonl",
+      "sha256": "5b1ae40d511e1e5c567c4727dd5cfcac82584606bd6751608117429b20a18fa3",
+      "source_counts": {
+        "existing_frozen": 0,
+        "resumed": 0,
+        "teacher": 6,
+        "seed_fallback": 0
+      },
+      "category_counts": {
+        "pos": 4,
+        "easy_neg": 1,
+        "hard_neg": 1
+      }
+    }
+  },
+  "endpoint_probe_before": {
+    "reachable": true,
+    "url": "http://127.0.0.1:42133/v1/models",
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "mock-teacher",
+          "object": "model"
+        }
+      ],
+      "status": "ok"
+    },
+    "error": null
+  }
+}

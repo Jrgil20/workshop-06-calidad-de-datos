@@ -1,0 +1,11 @@
+{
+  "kind": "dry_run_tiny_random_qwen3",
+  "note": "Tiny randomly initialized Qwen3Config model for CPU dry-runs; NOT Qwen3-4B weights.",
+  "seed": 42,
+  "params": 139648,
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "num_hidden_layers": 2,
+  "tokenizer_vocab": 512,
+  "model_dir": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-06-calidad-de-datos-hard-negatives-y-mode-collapse/results/dry_run/tiny_model"
+}
